@@ -13,7 +13,7 @@ body {
   background: var(--bg);
   color: var(--text);
   margin: 0;
-  font-family: var(--mono);
+  font-family: var(--main-font);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -46,6 +46,73 @@ body {
   color: var(--accent);
   line-height: 1; /* keep tight alignment */
 }
+/* Home page: bio card with profile photo */
+.content {
+  padding-top: 36px;
+  padding-bottom: 60px;
+}
+
+.bio-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.profile-photo {
+  flex: 0 0 auto;
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 50%;
+  border: 1px solid var(--hr);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.bio-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.bio {
+  margin: 0;
+  line-height: 1.65;
+}
+
+/* Ghost / pill buttons used for ORCID and CV links */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 1.25em 0 0;
+}
+
+.link-ghost {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 11pt;
+  border: 1px solid var(--hr);
+  padding: 7px 14px;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.link-ghost:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.doi-link {
+  font-size: 0.85em;
+  font-weight: 600;
+  margin-left: 0.5em;
+  white-space: nowrap;
+}
+
 /* Navigation links (upper right, same level as title) */
 .nav-links {
   display: flex;
@@ -235,6 +302,20 @@ a:hover {
 @media (max-width:520px){
     .container { padding:16px; }
     .cv-name { font-size:22pt; }
+}
+
+/* Stack the profile photo above the bio text on narrow screens */
+@media (max-width:600px){
+    .bio-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: left;
+        gap: 20px;
+    }
+    .profile-photo {
+        width: 150px;
+        height: 150px;
+    }
 }
 
 /* Responsive adjustments for header */
